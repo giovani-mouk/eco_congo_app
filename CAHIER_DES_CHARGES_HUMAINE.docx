@@ -1,0 +1,214 @@
+# CAHIER DES CHARGES ECO CONGO
+## *Application mobile pour une ville plus propre*
+
+---
+
+**Version** : 1.0  
+**Date** : 27 janvier 2026  
+**Équipe** : Développeurs passionnés ECO CONGO  
+**Statut** : Prêt pour développement
+
+---
+
+## 🌟 NOTRE MISSION
+
+Transformer la gestion des déchets à Brazzaville en connectant les citoyens et les agents de collecte à travers une application simple, efficace et engageante.
+
+---
+
+## 👥 LES ACTEURS DE NOTRE ÉCOSYSTÈME
+
+### 🏠 Le Citoyen
+C'est vous, le habitant de Brazzaville ! Vous signalez les déchets, consultez les calendriers de collecte et apprenez les bonnes pratiques.
+
+### 🚛 L'Agent de Collecte
+Le héros du quotidien qui gère les signalements, planifie les collectes et maintient notre ville propre.
+
+### 🛡️ L'Administrateur
+Le gardien du système qui s'assure que tout fonctionne parfaitement et aide les utilisateurs.
+
+---
+
+## 📱 COMMENT ÇA MARCHE ?
+
+### 1. CRÉER SON COMPTE ✨
+
+**Première étape : Rejoignez-nous !**
+
+1. **Téléchargez l'application** et ouvrez-la
+2. **Appuyez sur "S'inscrire"** - le bouton bien visible en bleu
+3. **Remplissez les informations** : nom, email, téléphone, quartier
+4. **Choisissez un mot de passe** solide (8 caractères minimum)
+5. **Validez** et voilà ! Vous recevez un email de confirmation
+
+*🎯 Résultat : Votre compte est créé et vous êtes automatiquement connecté !*
+
+---
+
+### 2. SIGNALER DES DÉCHETS 📸
+
+**Devenez un acteur du changement !**
+
+1. **Ouvrez l'application** et appuyez sur "Signaler"
+2. **Prenez une photo** des déchets que vous voyez
+3. **Décrivez rapidement** ce que vous avez trouvé (ex: "Dépôt de plastiques près du marché")
+4. **L'application localise automatiquement** où vous êtes
+5. **Choisissez la priorité** : faible, moyenne, élevée ou urgente
+6. **Envoyez** votre signalement
+
+*🎯 Résultat : Les agents sont immédiatement notifiés et interviennent !*
+
+---
+
+### 3. CONSULTER LA CARTE 🗺️
+
+**Voyez ce qui se passe dans votre quartier en temps réel**
+
+1. **Appuyez sur "Carte"** dans le menu
+2. **Explorez Brazzaville** avec votre doigt
+3. **Les points rouges** montrent les signalements en attente
+4. **Les points verts** indiquent les problèmes résolus
+5. **Tapez sur un point** pour voir les détails
+
+*🎯 Résultat : Vous avez une vue d'ensemble complète de la propreté de votre ville !*
+
+---
+
+### 4. CALENDRIER DE COLLECTE 📅
+
+**Ne manquez plus jamais le passage des agents !**
+
+1. **Allez dans "Agenda"**
+2. **Votre quartier s'affiche** automatiquement
+3. **Les dates en vert** = collecte planifiée
+4. **Les dates en rouge** = collecte reportée
+5. **Tapez sur une date** pour voir l'heure précise
+
+*Pour les agents :* vous pouvez modifier les statuts directement depuis l'agenda !
+
+---
+
+### 5. APPRENDRE ET S'INFORMER 📚
+
+**Devenez un expert de la gestion des déchets**
+
+1. **Explorez "Éducation"**
+2. **Choisissez une catégorie** : recyclage, compostage, tri sélectif...
+3. **Lisez les articles** écrits par des experts
+4. **Partagez** vos découvertes avec vos amis
+5. **Sauvegardez** vos articles préférés
+
+*🎯 Résultat : Vous devenez un citoyen éco-responsable !*
+
+---
+
+### 6. GÉRER VOTRE PROFIL 👤
+
+**Votre espace personnel, à votre image**
+
+1. **Tapez sur "Profil"**
+2. **Voyez toutes vos informations**
+3. **Appuyez sur "Modifier"** si vous voulez changer quelque chose
+4. **Mettez à jour** votre email, téléphone ou quartier
+5. **Sauvegardez** et c'est fait !
+
+---
+
+### 7. NOTIFICATIONS EN TEMPS RÉEL 🔔
+
+**Soyez toujours informé de ce qui compte**
+
+- **Nouveaux signalements** dans votre quartier
+- **Statuts mis à jour** pour vos signalements
+- **Rappels de collecte** avant le passage
+- **Messages importants** des agents
+
+*Vous recevez une notification instantanée sur votre téléphone !*
+
+---
+
+### 8. SE DÉCONNECTER 👋
+
+**Quand vous avez terminé, partez en toute sécurité**
+
+1. **Appuyez sur "Déconnexion"**
+2. **Confirmez** votre choix
+3. **Et voilà !** Votre session est terminée en toute sécurité
+
+---
+
+## ⚡ CE QUE NOUS GARANTISSONS
+
+### 🚀 Performance
+- L'application démarre en moins de 5 secondes
+- Les réponses sont quasi-instantanées
+- 1000 personnes peuvent l'utiliser en même temps
+
+### 🔒 Sécurité
+- Vos données sont protégées par cryptage
+- Connexion sécurisée obligatoire
+- Seuls les autorisés peuvent voir vos informations
+
+### 🌐 Disponibilité
+- L'application fonctionne 99.5% du temps
+- Sauvegardes automatiques tous les jours
+- Support rapide en cas de problème
+
+### 📈 Évolutivité
+- Prête pour accueillir toute la ville
+- Compatible avec les futurs smartphones
+- Mises à jour régulières avec de nouvelles fonctionnalités
+
+---
+
+## 🛠️ CONDITIONS TECHNIQUES
+
+### Pour vous, utilisateurs :
+- **Android 8+** ou **iPhone iOS 12+**
+- **Connexion internet** (4G recommandé)
+- **GPS activé** pour la localisation
+- **Caméra** pour les photos
+
+### Notre technologie :
+- **Flutter** pour une application fluide
+- **Node.js** pour un backend robuste
+- **PostgreSQL** pour vos données sécurisées
+- **Firebase** pour les notifications instantanées
+
+---
+
+## ✅ COMMENT NOUS VALIDONS LE PROJET
+
+### Tests que nous réalisons :
+- **Test de chaque fonctionnalité** manuellement
+- **Simulation de 1000 utilisateurs** simultanés
+- **Test de sécurité** complet
+- **Vérification sur tous les types de smartphones**
+
+### Notre promesse :
+- ✅ Toutes les fonctionnalités promises fonctionnent
+- ✅ L'application est rapide et agréable à utiliser
+- ✅ Vos données sont en sécurité
+- ✅ Le support client est réactif et disponible
+
+---
+
+## 🎯 NOTRE OBJECTIF FINAL
+
+Créer une communauté engagée pour une Brazzaville plus propre, où chaque citoyen peut contribuer activement au bien-être de sa ville.
+
+---
+
+## 📞 CONTACT ET SUIVI
+
+**Questions ? Suggestions ?**  
+Nous sommes là pour vous écouter et améliorer continuellement l'application !
+
+---
+
+*Ce document est notre engagement envers vous. Chaque fonctionnalité décrite ici sera développée avec passion et professionnalisme pour faire de Brazzaville une ville modèle de propreté en Afrique.*
+
+---
+
+**L'équipe ECO CONGO**  
+*Fiers de construire demain, aujourd'hui* 🌍♻️

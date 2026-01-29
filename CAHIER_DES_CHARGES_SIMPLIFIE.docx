@@ -1,0 +1,520 @@
+                         
+                             
+                         
+
+
+                            
+
+
+
+
+
+
+
+       CAHIER DES CHARGES FONCTIONNEL
+
+
+
+PROJET ECO CONGO - APPLICATION DE GESTION DES DÉCHETS
+
+
+
+Version :1.0  
+Date : 27 janvier 2026
+  
+Auteur : Équipe de développement ECO CONGO  
+
+Giovani MOUKOKO (Scrum master et dévéloppeur)
+BAZABEL Dieuveil  (dévéloppeur)
+MISSISIDI Duc (dévéloppeur)
+MAVOUNGOU Cherroti (dévéloppeur)
+MOUYOVKOLO Chrislain (dévéloppeur)
+MOUANGOU Lustel (dévéloppeur)
+
+
+Statut : Finalisé
+
+
+
+TABLE DES MATIÈRES
+
+1. Introduction  
+   1.1 Objectif du document  
+   1.2 Périmètre de l'application  
+   1.3 Acteurs identifiés  
+
+2. Cas d'utilisation détaillés  
+   2.1 CU-01 : Gestion du compte utilisateur  
+   2.2 CU-02 : Signalement de déchets  
+   2.3 CU-03 : Consultation de la carte interactive  
+   2.4 CU-04 : Gestion du calendrier de collecte  
+   2.5 CU-05 : Section éducative  
+   2.6 CU-06 : Gestion du profil utilisateur  
+   2.7 CU-07 : Gestion des notifications  
+   2.8 CU-08 : Déconnexion  
+
+3. Exigences non fonctionnelles  
+   3.1 Performance  
+   3.2 Sécurité  
+   3.3 Disponibilité  
+   3.4 Scalabilité  
+
+4. Schema des différents diagrammes
+    4.1 Diagramme des cas d’utilisation
+        2 Diagramme de classe
+        3 Diagrammes de séquences
+
+5. Contraintes techniques  
+   5.1 Plateformes supportées  
+   5.2 Technologies requises  
+   5.3 Compatibilité  
+
+6. Validation et tests  
+   6.1 Plan de validation  
+   6.2 Critères d'acceptation  
+
+---
+
+
+
+1. INTRODUCTION
+
+1.1 Objectif du document
+
+Le présent cahier des charges fonctionnel a pour but de définir les exigences spécifiques relatives à l'application mobile ECO CONGO, qui propose une approche novatrice pour la gestion des déchets à Brazzaville. L'objectif fondamental est d'offrir aux citoyens un outil intégral leur permettant de s’impliquer activement dans la propreté urbaine tout en optimisant les opérations des agents chargés de la collecte.
+
+1.2 Périmètre de l'application
+
+L'application ECO CONGO intègre les fonctionnalités suivantes :
+- Signalement des points de dépôts de déchets non autorisés
+- Suivi des calendriers de collecte par secteur
+- Sensibilisation aux pratiques de gestion des déchets
+- Interactions entre les citoyens et les agents de collecte
+- Administration des comptes utilisateurs
+- Notifications en temps réel  
+
+1.3 Acteurs identifiés
+
+- Citoyen: Utilisateur lambda qui signale les déchets, vérifie les calendriers et consulte le contenu éducatif.  
+- Agent de collecte : Chargé de traiter les signalements, d’actualiser les états et de planifier les collectes.  
+- Administrateur: Responsable de la gestion globale du système, incluant la supervision des utilisateurs et la modération du contenu.
+
+
+
+ 2. CAS D'UTILISATION DÉTAILLÉS
+
+2.1 CU-01 : GESTION DU COMPTE UTILISATEUR
+
+2.1.1 Scénario nominal - Inscription
+
+Acteur : Citoyen  
+Préconditions : L'application est installée et connectée à Internet.  
+Étapes du processus : 
+
+1. L'utilisateur ouvre l'application → Page d'accueil visible  
+2. L'utilisateur sélectionne S'inscrire → Formulaire d'inscription apparaît  
+3. L'utilisateur complète les champs obligatoires → Validation réussie côté client  
+4. L'utilisateur envoie le formulaire → Vérification des données  
+5. Le système crée le compte utilisateur → Inscription réussie  
+6. Envoi d'un email de confirmation → Email reçu par l'utilisateur  
+7. L'utilisateur revient à l'écran d'accueil → Message Inscription réussie s'affiche  
+
+2.1.2 Scénario nominal : Connexion
+
+Étapes du processus :
+1. L'utilisateur ouvre l'application → Page de connexion apparaît  
+2. L'utilisateur entre son email et son mot de passe → Validation réussie  
+3. L'utilisateur clique sur Se connecter → Vérification des identifiants  
+4. Le système authentifie l'utilisateur → Accès accordé au tableau de bord  
+5. L'utilisateur visualise ses informations → Nom et rôle affichés  
+
+2.1.3 Scénarios d'exception
+
+Exception 1 : Email déjà utilisé
+- Quand : À l'étape 4 de l'inscription  
+- Problème : L'email existe déjà dans la base.  
+- Résultat : Message Cet email est déjà utilisé  
+- Action : Retour à l'étape 3  
+
+Exception 2 : Mot de passe incorrect  
+- Quand : À l'étape 4 de la connexion  
+- Problème : Mot de passe invalide.  
+- Résultat :  Message Email ou mot de passe incorrect  
+- Action : Retour à l'étape 2  
+
+-Exception 3 : Champs invalides  
+- Quand : À l'étape 3 de l'inscription  
+- Problème : Échec de validation.  
+- Résultat : Champs concernés surlignés avec des messages d’erreur.  
+- Action : Retour à l'étape 3  
+
+
+2.2 CU-02 : SIGNALEMENT DE DÉCHETS
+
+2.2.1 Scénario nominal
+
+Acteur :  Citoyen  
+Préconditions :  Utilisateur connecté, GPS activé.  
+
+Étapes du processus :  
+1. L'utilisateur accède à l'écran de signalement → Formulaire s'affiche  
+2. L'utilisateur prend une photo des déchets → Photo capturée et affichée  
+3. L'utilisateur fournit une description des déchets → Description saisie  
+4. Le système récupère automatiquement la localisation → Coordonnées GPS obtenues  
+5. L'utilisateur établit le niveau de priorité → Priorité sélectionnée  
+6. L'utilisateur envoie le signalement → Enregistrement en base  
+7. Confirmation et notifications aux agents → Message Signalement envoyé avec succès  
+
+2.2.2 Scénarios d'exception  
+
+Exception 1 : GPS non disponible 
+- Quand : À l'étape 4.  
+- Problème : GPS désactivé ou indisponible.  
+- Résultat : Message d'erreur et option de saisie manuelle.  
+- Action : Retour à l'étape 4.  
+
+Exception 2 : Photo non prise  
+- Quand : À l'étape 2.  
+- Problème : Échec de la capture photo.  
+- Résultat : Option de continuer sans photo.  
+- Action : Retour à l'étape 3.  
+
+Exception 3 : Description trop courte  
+- Quand : À l'étape 3.  
+- Problème : Échec de validation.  
+- Résultat : Message Description trop courte (minimum 10 caractères).  
+- Action : Retour à l'étape 3.  
+
+
+
+2.3 CU-03 : CONSULTATION DE LA CARTE INTERACTIVE
+
+2.3.1 Scénario nominal
+
+Acteur : Citoyen/Agent  
+Préconditions : Utilisateur connecté, connexion Internet.  
+
+Étapes du processus : 
+1. L'utilisateur accède à l'écran de carte → Carte de Brazzaville affichée  
+2. Le système indique les signalements actifs → Marqueurs présentés sur la carte  
+3. L'utilisateur clique sur un marqueur → Détails du signalement exposés  
+4. L'utilisateur peut appliquer des filtres par statut/priorité → Filtres sur la carte  
+5. L'utilisateur peut zoomer/déplacer → Navigation fluide sur la carte  
+
+2.3.2 Scénarios d'exception  
+
+Exception 1 : Connexion Internet perdue  
+- Quand : À l'étape 2  
+- Problème : Connexion interrompue.  
+- Résultat : Message Hors connexion - Données non actualisées.  
+- Action : Affichage des données en cache.  
+
+Exception 2 : Erreur de chargement carte  
+- Quand : À l'étape 1  
+- Problème : Échec de chargement des tuiles.  
+- Résultat : Message Erreur de chargement de la carte.  
+- Action : Retour à l'écran précédent.  
+
+
+
+ 2.4 CU-04 : GESTION DU CALENDRIER DE COLLECTE
+
+ 2.4.1 Scénario nominal
+
+Acteur : Citoyen/Agent  
+Préconditions :  Utilisateur connecté.  
+
+Étapes du processus :
+1. L'utilisateur accède à l'écran d'agenda → Calendrier mensuel visible  
+2. Le système affiche les collectes planifiées → Dates colorées selon statut  
+3. L'utilisateur choisit une date → Détails de la collecte accessibles  
+4. L'utilisateur peut appliquer un filtre par quartier → Filtre appliqué au calendrier  
+5. Les agents peuvent modifier le statut → Mise à jour en temps réel  
+
+2.4.2 Scénarios d'exception  
+
+Exception 1 : Aucune collecte planifiée  
+- Quand : À l'étape 2  
+- Problème : Aucune collecte disponible.  
+- Résultat : Message Aucune collecte planifiée pour cette période.  
+- Action : Retour à l'étape 2.  
+
+Exception 2 : Droits insuffisants  
+- Quand : À l'étape 5  
+- Problème : Un utilisateur non-agent essaie de modifier.  
+- Résultat : Message Permissions insuffisantes.  
+- Action : Retour à l'étape 4.  
+
+---
+
+ 2.5 CU-05 : SECTION ÉDUCATIVE
+
+2.5.1 Scénario nominal
+
+Acteur : Citoyen  
+Préconditions : Utilisateur connecté.  
+
+Étapes du processus :
+1. L'utilisateur accède à la section éducative → Liste des catégories présentée  
+2. L'utilisateur sélectionne une catégorie → Articles de la catégorie s'affichent  
+3. L'utilisateur clique sur un article → Contenu complet de l'article visible  
+4. L'utilisateur peut partager l'article → Options de partage disponibles  
+5. L'utilisateur peut ajouter à ses favoris → Article enregistré dans les favoris  
+
+2.5.2 Scénarios d'exception  
+
+Exception 1 : Aucun article disponible
+- Quand : À l'étape 2  
+- Problème : Catégorie vide.  
+- Résultat : Message Aucun article dans cette catégorie.  
+- Action : Retour à l'étape 1.  
+
+Exception 2 : Erreur de chargement 
+- Quand : À l'étape 3  
+- Problème :** Échec du chargement de l'article.  
+- Résultat : Message Erreur de chargement de l'article.  
+- Action : Retour à l'étape 2.  
+
+
+
+2.6 CU-06 : GESTION DU PROFIL UTILISATEUR
+
+2.6.1 Scénario nominal - Modification
+
+Acteur : Citoyen  
+Préconditions : Utilisateur connecté.  
+
+Étapes du processus : 
+1. L'utilisateur consulte son profil → Informations affichées  
+2. L'utilisateur sélectionne Modifier → Formulaire d'édition affiché  
+3. L'utilisateur modifie les champs souhaités → Ajustements enregistrés  
+4. L'utilisateur sauvegarde les modifications → Mise à jour réussie en base de données  
+5. Confirmation : Profil mis à jour avec succès.  
+
+ 2.6.2 Scénarios d'exception  
+
+Exception 1 : Email déjà utilisé
+- Quand : À l'étape 4  
+- Problème : Email existant déjà.  
+- Résultat : Message Cet email est déjà utilisé.  
+- Action : Retour à l'étape 3.  
+
+Exception 2 : Format invalide  
+- Quand : À l'étape 3  
+- Problème : Validation échouée.  
+- Résultat : Champs concernés surlignés avec messages d'erreur.  
+- Action : Retour à l'étape 3.  
+
+
+
+2.7 CU-07 : GESTION DES NOTIFICATIONS
+
+2.7.1 Scénario nominal - Réception
+
+Acteur : Citoyen/Agent  
+Préconditions : Notifications activées.  
+
+Étapes du processus :
+1. Le système détecte un événement déclencheur → Événement identifié  
+2. Le système génère une notification → Notification créée  
+3. Notification envoyée au dispositif concerné → Notification push reçue  
+4. L'utilisateur visualise la notification → Contenu présenté  
+5. L'utilisateur peut marquer comme lue → Statut mis à jour  
+
+2.7.2 Scénarios d'exception  
+
+Exception 1 : Dispositif hors ligne  
+- Quand : À l'étape 3  
+- Problème : Dispositif inaccessible.  
+- Résultat : Notification en file d'attente.  
+- Action : Tentative ultérieure.  
+
+Exception 2 : Notifications désactivées  
+- Quand : À l'étape 1  
+- Problème : L'utilisateur a désactivé les notifications.  
+- Résultat : Aucune notification émise.  
+- Action : Stockage en base pour consultation future.  
+
+
+
+ 2.8 CU-08 : DÉCONNEXION
+
+2.8.1 Scénario nominal
+
+Acteur : Citoyen/Agent/Administrateur  
+Préconditions :  Utilisateur connecté.  
+
+Étapes du processus :
+1. L'utilisateur clique sur Déconnexion → Demande de confirmation.  
+2. L'utilisateur confirme la déconnexion → Token invalidé.  
+3. Redirection vers l'écran de connexion → Session terminée.  
+4. Nettoyage des données locales → Cache vidé.  
+
+
+
+3. EXIGENCES NON FONCTIONNELLES
+
+3.1 Performance
+
+- Temps de réponse : < 2 secondes pour 95 % des requêtes  
+- Temps de démarrage : < 5 secondes pour l'application  
+- Utilisation mémoire : < 200 Mo pour l'application mobile  
+- Support simultané : Minimum 1000 utilisateurs simultanés  
+
+3.2 Sécurité
+
+- Authentification : JWT avec expiration de 24h  
+- Chiffrement : HTTPS/TLS obligatoire  
+- Validation : Validation de toutes les saisies utilisateur  
+- Permissions : Contrôle d'accès basé sur les rôles  
+- Audit : Journalisation des actions sensibles  
+
+3.3 Disponibilité
+
+- Uptime : Minimum 99.5 %  
+- Maintenance : Fenêtres de maintenance planifiées  
+- Sauvegarde : Sauvegardes automatiques quotidiennes  
+- Reprise : Plan de continuité d’activité  
+
+ 3.4 Scalabilité
+- Base de données : Scalabilité horizontale possible  
+- API : Architecture microservices disponible  
+- Stockage : Stockage cloud pour les images  
+- CDN : Distribution de contenu optimisée  
+
+
+4. Schema des différents diagrammes
+   
+1 Diagramme des cas d’utilisation
+
+
+
+2 Diagramme de classe
+
+
+
+
+
+
+
+
+
+
+
+3 Diagrammes de séquences
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5. CONTRAINTES TECHNIQUES
+
+5.1 Plateformes supportées
+
+- Mobile : Android 8.0+ et iOS 12+  
+- Web : Navigateurs modernes (Chrome 90+, Firefox 88+, Safari 14+)  
+- Backend : Node.js 18+ sur Linux Ubuntu 20.04+  
+
+5.2 Technologies requises
+
+- Frontend : Flutter 3.0+  
+- Backend : Node.js + Express.js  
+- Base de données : PostgreSQL 14+  
+- Cache : Redis 6+  
+- Authentification : JWT  
+- Notifications push : Firebase Cloud Messaging  
+
+5.3 Compatibilité
+
+- API : RESTful avec JSON  
+- Images : JPEG, PNG (max 5 Mo)  
+- Géolocalisation : GPS + API Google Maps  
+- Langues : Français (principal), Anglais (optionnel)  
+
+
+ 6. VALIDATION ET TESTS
+
+6.1 Plan de validation
+
+Tests fonctionnels
+- Tests unitaires : Couverture minimum de 80 %  
+- Tests d'intégration : Tous les points d'accès API  
+- Tests E2E :** Scénarios critiques automatisés  
+- Tests manuels :** Cas d'utilisation complets  
+
+Tests non fonctionnels
+- Tests de charge : 1000 utilisateurs simultanés  
+- Tests de sécurité : Tests de pénétration  
+- Tests de performance : Analyse du temps de réponse  
+- Tests de compatibilité :  Multi-appareils  
+
+ 6.2 Critères d'acceptation
+
+Critères fonctionnels
+- Tous les cas d'utilisation implémentés  
+- Tous les scénarios nominaux validés  
+-  Gestion conforme des exceptions  
+-  Interface intuitive et responsive  
+
+Critères techniques
+-  Performance conforme aux exigences  
+-  Sécurité validée par audit  
+-  Documentation complète  
+-  Déploiement automatisé  
+
+Critères métier
+- Satisfaction utilisateur > 4/5  
+-  Adoption > 1000 utilisateurs en 3 mois  
+-  Temps de traitement des signalements < 48h  
+-  Taux de résolution des problèmes > 85 %  
+
+
+
+CONCLUSION
+
+Le cahier des charges fonctionnel d'ECO CONGO établit un système robuste pour la gestion des déchets à Brazzaville. L'architecture technique adoptée assure à la fois performance, sécurité, et évolutivité. Les fonctionnalités intégrées répondent aux attentes réelles des citoyens ainsi que des agents de collecte.
+
+L’étape suivante sera de développer une version MVP (Minimum Viable Product) incluant les fonctions essentielles telles que l'inscription, le signalement des déchets, la consultation de la carte et la gestion du calendrier de collecte.
+
+
+
+Document approuvé par :
+
+_________________________  
+Chef de projet ECO CONGO  
+
+_________________________  
+Responsable technique  
+
+_________________________  
+Représentant des utilisateurs  
+
+Ce document constitue la référence officielle pour le développement de l'application ECO CONGO. Toute modification doit faire l'objet d'une révision formelle.*  

@@ -1,0 +1,37 @@
+name: eco_congo_app
+description: "ECO CONGO - Application de gestion des déchets"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Navigation
+  go_router: ^14.2.7
+  
+  # State Management
+  provider: ^6.1.2
+  
+  # UI
+  cupertino_icons: ^1.0.8
+  font_awesome_flutter: ^10.7.0
+  
+  # Utils
+  intl: ^0.18.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/

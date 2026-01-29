@@ -1,0 +1,436 @@
+# CAHIER DES CHARGES FONCTIONNEL
+## PROJET ECO CONGO - APPLICATION DE GESTION DES DÉCHETS
+
+---
+
+**Version**: 1.0  
+**Date**: 27 janvier 2026  
+**Auteur**: Équipe de développement ECO CONGO  
+**Statut**: Finalisé
+
+---
+
+## TABLE DES MATIÈRES
+
+1. Introduction
+   1.1 Objectif du document
+   1.2 Périmètre de l'application
+   1.3 Acteurs identifiés
+
+2. Cas d'utilisation détaillés
+   2.1 CU-01: Gestion du compte utilisateur
+   2.2 CU-02: Signalement de déchets
+   2.3 CU-03: Consultation de la carte interactive
+   2.4 CU-04: Gestion du calendrier de collecte
+   2.5 CU-05: Section éducative
+   2.6 CU-06: Gestion du profil utilisateur
+   2.7 CU-07: Gestion des notifications
+   2.8 CU-08: Déconnexion
+
+3. Exigences non fonctionnelles
+   3.1 Performance
+   3.2 Sécurité
+   3.3 Disponibilité
+   3.4 Scalabilité
+
+4. Contraintes techniques
+   4.1 Plateformes supportées
+   4.2 Technologies requises
+   4.3 Compatibilité
+
+5. Validation et tests
+   5.1 Plan de validation
+   5.2 Critères d'acceptation
+
+---
+
+## 1. INTRODUCTION
+
+### 1.1 Objectif du document
+
+Ce cahier des charges fonctionnel décrit les spécifications détaillées de l'application mobile ECO CONGO, une solution innovante de gestion des déchets pour la ville de Brazzaville. L'objectif principal est de fournir un outil complet permettant aux citoyens de participer activement à la propreté de leur ville tout en facilitant le travail des agents de collecte.
+
+### 1.2 Périmètre de l'application
+
+L'application ECO CONGO couvre les fonctionnalités suivantes :
+- Signalement des dépôts sauvages de déchets
+- Suivi des calendriers de collecte par quartier
+- Éducation sur les bonnes pratiques de gestion des déchets
+- Communication entre citoyens et agents de collecte
+- Gestion des profils utilisateurs
+- Notifications en temps réel
+
+### 1.3 Acteurs identifiés
+
+**Citoyen** : Utilisateur standard qui signale les déchets, consulte les calendriers et accède au contenu éducatif.
+
+**Agent de collecte** : Gère les signalements, met à jour les statuts et planifie les collectes.
+
+**Administrateur** : Supervise l'ensemble du système, gère les utilisateurs et modère le contenu.
+
+---
+
+## 2. CAS D'UTILISATION DÉTAILLÉS
+
+### 2.1 CU-01: GESTION DU COMPTE UTILISATEUR
+
+#### 2.1.1 Scénario nominal - Inscription
+
+**Acteur** : Citoyen  
+**Préconditions** : L'utilisateur a l'application installée et une connexion internet
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur lance l'application | Écran d'accueil s'affiche |
+| 2 | L'utilisateur clique sur "S'inscrire" | Formulaire d'inscription s'affiche |
+| 3 | L'utilisateur remplit tous les champs obligatoires | Formulaire validé côté client |
+| 4 | L'utilisateur soumet le formulaire | Vérification des données |
+| 5 | Système crée le compte utilisateur | Compte créé avec succès |
+| 6 | Système envoie email de confirmation | Email reçu par l'utilisateur |
+| 7 | Redirection vers l'écran d'accueil | Message "Inscription réussie" affiché |
+
+#### 2.1.2 Scénario nominal - Connexion
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur lance l'application | Écran de connexion s'affiche |
+| 2 | L'utilisateur saisit email et mot de passe | Formulaire validé |
+| 3 | L'utilisateur clique sur "Se connecter" | Vérification des identifiants |
+| 4 | Système authentifie l'utilisateur | Accès au tableau de bord |
+| 5 | Affichage des informations utilisateur | Nom et rôle affichés |
+
+#### 2.1.3 Scénarios d'exception
+
+**Exception 1: Email déjà utilisé**
+- Étape 4: Email existe déjà en base
+- Résultat: Message "Cet email est déjà utilisé"
+- Retour: Étape 3
+
+**Exception 2: Mot de passe incorrect**
+- Étape 4: Mot de passe ne correspond pas
+- Résultat: Message "Email ou mot de passe incorrect"
+- Retour: Étape 2
+
+**Exception 3: Champs invalides**
+- Étape 3: Validation échoue
+- Résultat: Champs concernés surlignés avec messages d'erreur
+- Retour: Étape 3
+
+---
+
+### 2.2 CU-02: SIGNALEMENT DE DÉCHETS
+
+#### 2.2.1 Scénario nominal
+
+**Acteur** : Citoyen  
+**Préconditions** : Utilisateur connecté, GPS activé
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur accède à l'écran de signalement | Formulaire de signalement s'affiche |
+| 2 | L'utilisateur prend une photo des déchets | Photo capturée et affichée |
+| 3 | L'utilisateur décrit le type de déchets | Description saisie |
+| 4 | Système récupère automatiquement la position | Coordonnées GPS obtenues |
+| 5 | L'utilisateur définit la priorité | Niveau de priorité sélectionné |
+| 6 | L'utilisateur soumet le signalement | Signalement enregistré en base |
+| 7 | Confirmation affichée et agents notifiés | Message "Signalement envoyé avec succès" |
+
+#### 2.2.2 Scénarios d'exception
+
+**Exception 1: GPS non disponible**
+- Étape 4: GPS désactivé ou indisponible
+- Résultat: Message d'erreur et option de saisie manuelle
+- Retour: Étape 4
+
+**Exception 2: Photo non prise**
+- Étape 2: Échec de capture photo
+- Résultat: Option de continuer sans photo
+- Retour: Étape 3
+
+**Exception 3: Description trop courte**
+- Étape 3: Validation échoue
+- Résultat: Message "Description trop courte (minimum 10 caractères)"
+- Retour: Étape 3
+
+---
+
+### 2.3 CU-03: CONSULTATION DE LA CARTE INTERACTIVE
+
+#### 2.3.1 Scénario nominal
+
+**Acteur** : Citoyen/Agent  
+**Préconditions** : Utilisateur connecté, connexion internet
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur accède à l'écran carte | Carte de Brazzaville s'affiche |
+| 2 | Système affiche les signalements actifs | Marqueurs positionnés sur la carte |
+| 3 | L'utilisateur clique sur un marqueur | Détails du signalement s'affichent |
+| 4 | L'utilisateur peut filtrer par statut/priorité | Filtres appliqués à la carte |
+| 5 | L'utilisateur peut zoomer/déplacer | Navigation fluide sur la carte |
+
+#### 2.3.2 Scénarios d'exception
+
+**Exception 1: Connexion internet perdue**
+- Étape 2: Plus de connexion
+- Résultat: Message "Hors connexion - Données non actualisées"
+- Retour: Affichage des données en cache
+
+**Exception 2: Erreur de chargement carte**
+- Étape 1: Échec chargement tiles
+- Résultat: Message "Erreur de chargement de la carte"
+- Retour: Écran précédent
+
+---
+
+### 2.4 CU-04: GESTION DU CALENDRIER DE COLLECTE
+
+#### 2.4.1 Scénario nominal
+
+**Acteur** : Citoyen/Agent  
+**Préconditions** : Utilisateur connecté
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur accède à l'écran agenda | Calendrier mensuel s'affiche |
+| 2 | Système affiche les collectes planifiées | Dates colorées selon statut |
+| 3 | L'utilisateur sélectionne une date | Détails de la collecte s'affichent |
+| 4 | L'utilisateur peut filtrer par quartier | Filtre appliqué au calendrier |
+| 5 | Agents peuvent modifier le statut | Mise à jour en temps réel |
+
+#### 2.4.2 Scénarios d'exception
+
+**Exception 1: Aucune collecte planifiée**
+- Étape 2: Aucune collecte trouvée
+- Résultat: Message "Aucune collecte planifiée pour cette période"
+- Retour: Étape 2
+
+**Exception 2: Droits insuffisants**
+- Étape 5: Utilisateur non-agent tente de modifier
+- Résultat: Message "Permissions insuffisantes"
+- Retour: Étape 4
+
+---
+
+### 2.5 CU-05: SECTION ÉDUCATIVE
+
+#### 2.5.1 Scénario nominal
+
+**Acteur** : Citoyen  
+**Préconditions** : Utilisateur connecté
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur accède à la section éducation | Liste des catégories s'affiche |
+| 2 | L'utilisateur sélectionne une catégorie | Articles de la catégorie s'affichent |
+| 3 | L'utilisateur clique sur un article | Contenu complet de l'article s'affiche |
+| 4 | L'utilisateur peut partager l'article | Options de partage disponibles |
+| 5 | L'utilisateur peut marquer comme favori | Article ajouté aux favoris |
+
+#### 2.5.2 Scénarios d'exception
+
+**Exception 1: Aucun article disponible**
+- Étape 2: Catégorie vide
+- Résultat: Message "Aucun article dans cette catégorie"
+- Retour: Étape 1
+
+**Exception 2: Erreur de chargement**
+- Étape 3: Échec chargement article
+- Résultat: Message "Erreur de chargement de l'article"
+- Retour: Étape 2
+
+---
+
+### 2.6 CU-06: GESTION DU PROFIL UTILISATEUR
+
+#### 2.6.1 Scénario nominal - Modification
+
+**Acteur** : Citoyen  
+**Préconditions** : Utilisateur connecté
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur accède à son profil | Informations actuelles affichées |
+| 2 | L'utilisateur clique sur "Modifier" | Formulaire de modification s'affiche |
+| 3 | L'utilisateur modifie les champs souhaités | Changements saisis |
+| 4 | L'utilisateur sauvegarde les modifications | Mise à jour en base de données |
+| 5 | Confirmation affichée | "Profil mis à jour avec succès" |
+
+#### 2.6.2 Scénarios d'exception
+
+**Exception 1: Email déjà utilisé**
+- Étape 4: Nouvel email existe déjà
+- Résultat: Message "Cet email est déjà utilisé"
+- Retour: Étape 3
+
+**Exception 2: Format invalide**
+- Étape 3: Validation échoue
+- Résultat: Champs concernés surlignés avec messages d'erreur
+- Retour: Étape 3
+
+---
+
+### 2.7 CU-07: GESTION DES NOTIFICATIONS
+
+#### 2.7.1 Scénario nominal - Réception
+
+**Acteur** : Citoyen/Agent  
+**Préconditions** : Notifications activées
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | Système détecte un événement déclencheur | Événement identifié |
+| 2 | Système génère une notification | Notification créée |
+| 3 | Notification envoyée au device concerné | Push notification reçue |
+| 4 | L'utilisateur visualise la notification | Contenu affiché |
+| 5 | L'utilisateur peut marquer comme lue | Statut mis à jour |
+
+#### 2.7.2 Scénarios d'exception
+
+**Exception 1: Device hors ligne**
+- Étape 3: Device non joignable
+- Résultat: Notification mise en file d'attente
+- Retour: Tentative ultérieure
+
+**Exception 2: Notifications désactivées**
+- Étape 1: Utilisateur a désactivé les notifications
+- Résultat: Aucune notification envoyée
+- Retour: Stockage en base pour consultation ultérieure
+
+---
+
+### 2.8 CU-08: DÉCONNEXION
+
+#### 2.8.1 Scénario nominal
+
+**Acteur** : Citoyen/Agent/Administrateur  
+**Préconditions** : Utilisateur connecté
+
+| Étape | Action | Résultat attendu |
+|-------|--------|------------------|
+| 1 | L'utilisateur clique sur "Déconnexion" | Confirmation demandée |
+| 2 | L'utilisateur confirme la déconnexion | Token invalidé |
+| 3 | Redirection vers l'écran de connexion | Session terminée |
+| 4 | Nettoyage des données locales | Cache vidé |
+
+---
+
+## 3. EXIGENCES NON FONCTIONNELLES
+
+### 3.1 Performance
+
+- **Temps de réponse** : < 2 secondes pour 95% des requêtes
+- **Temps de démarrage** : < 5 secondes pour l'application
+- **Utilisation mémoire** : < 200MB pour l'application mobile
+- **Support simultané** : 1000 utilisateurs concurrents minimum
+
+### 3.2 Sécurité
+
+- **Authentification** : JWT avec expiration 24h
+- **Chiffrement** : HTTPS/TLS obligatoire
+- **Validation** : Toutes les entrées utilisateur validées
+- **Permissions** : Contrôle d'accès basé sur les rôles
+- **Audit** : Journalisation des actions sensibles
+
+### 3.3 Disponibilité
+
+- **Uptime** : 99.5% minimum
+- **Maintenance** : Fenêtres de maintenance planifiées
+- **Sauvegarde** : Backups quotidiens automatiques
+- **Reprise** : Plan de reprise d'activité
+
+### 3.4 Scalabilité
+
+- **Base de données** : Scalabilité horizontale possible
+- **API** : Architecture microservices prête
+- **Stockage** : Cloud storage pour les images
+- **CDN** : Distribution de contenu optimisée
+
+---
+
+## 4. CONTRAINTES TECHNIQUES
+
+### 4.1 Plateformes supportées
+
+- **Mobile** : Android 8.0+ et iOS 12+
+- **Web** : Navigateurs modernes (Chrome 90+, Firefox 88+, Safari 14+)
+- **Backend** : Node.js 18+ sur Linux Ubuntu 20.04+
+
+### 4.2 Technologies requises
+
+- **Frontend** : Flutter 3.0+
+- **Backend** : Node.js + Express.js
+- **Base de données** : PostgreSQL 14+
+- **Cache** : Redis 6+
+- **Authentification** : JWT
+- **Push notifications** : Firebase Cloud Messaging
+
+### 4.3 Compatibilité
+
+- **API** : RESTful avec JSON
+- **Images** : JPEG, PNG (max 5MB)
+- **Géolocalisation** : GPS + API Google Maps
+- **Langues** : Français (principal), Anglais (optionnel)
+
+---
+
+## 5. VALIDATION ET TESTS
+
+### 5.1 Plan de validation
+
+#### Tests fonctionnels
+- Tests unitaires : 80% de couverture minimum
+- Tests d'intégration : Tous les endpoints API
+- Tests E2E : Scénarios critiques automatisés
+- Tests manuels : Cas d'utilisation complets
+
+#### Tests non fonctionnels
+- Tests de charge : 1000 utilisateurs simultanés
+- Tests de sécurité : Penetration testing
+- Tests de performance : Temps de réponse
+- Tests de compatibilité : Multi-appareils
+
+### 5.2 Critères d'acceptation
+
+#### Critères fonctionnels
+- ✅ Tous les cas d'utilisation implémentés
+- ✅ Tous les scénarios nominaux validés
+- ✅ Gestion des exceptions conforme
+- ✅ Interface intuitive et responsive
+
+#### Critères techniques
+- ✅ Performance conforme aux exigences
+- ✅ Sécurité validée par audit
+- ✅ Documentation complète
+- ✅ Déploiement automatisé
+
+#### Critères métier
+- ✅ Satisfaction utilisateur > 4/5
+- ✅ Adoption > 1000 utilisateurs en 3 mois
+- ✅ Temps de traitement des signalements < 48h
+- ✅ Taux de résolution des problèmes > 85%
+
+---
+
+## CONCLUSION
+
+Le cahier des charges fonctionnel ECO CONGO définit un système complet de gestion des déchets pour la ville de Brazzaville. L'architecture technique choisie garantit performance, sécurité et évolutivité. Les fonctionnalités proposées répondent aux besoins réels des citoyens et des agents de collecte.
+
+La prochaine étape consistera à développer une version MVP (Minimum Viable Product) incluant les fonctionnalités essentielles : inscription, signalement de déchets, consultation de la carte et calendrier de collecte.
+
+---
+
+**Document approuvé par :**
+
+_________________________
+Chef de projet ECO CONGO
+
+_________________________
+Responsable technique
+
+_________________________
+Représentant des utilisateurs
+
+---
+
+*Ce document constitue la référence officielle pour le développement de l'application ECO CONGO. Toute modification doit faire l'objet d'une révision formelle.*
